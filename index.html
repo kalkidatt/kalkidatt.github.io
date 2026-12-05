@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shade Match | Foundation Shade Finder</title>
+<meta name="description" content="Find similar foundation, skin tint and powder foundation shades at Sephora, MAC and Shoppers Drug Mart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7ecd6;--sand:#ecd9b4;--terra:#b4532d;--olive:#5b6b36;--wine:#6a1d2c;--gold:#c79a3b;--ink:#3d1f1a;--mist:#7a5a45;--line:rgba(106,29,44,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;font-weight:600;color:var(--ink);line-height:1.55;min-height:100vh;
+background:radial-gradient(ellipse at 10% 0,#f3c9a0 0,transparent 40%),radial-gradient(ellipse at 95% 15%,#e2c98f 0,transparent 38%),radial-gradient(ellipse at 50% 100%,#d9a37a 0,transparent 45%),repeating-radial-gradient(circle at 30% 40%,rgba(160,110,60,.05) 0 2px,transparent 2px 9px),var(--cream);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;border:14px double var(--gold);opacity:.55;box-shadow:inset 0 0 90px rgba(120,60,20,.25)}
+main{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:60px 26px 80px}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;margin:0}
+h1{font-size:clamp(3.4rem,13vw,6rem);line-height:1;color:var(--wine);text-align:center;text-shadow:2px 2px 0 var(--gold),0 6px 14px rgba(106,29,44,.25)}
+h1::after{content:"❦ ✧ ❦";display:block;font:1.1rem 'Cormorant Garamond';letter-spacing:.5em;color:var(--terra);margin-top:6px;text-shadow:none}
+.lede{font-family:'Parisienne',cursive;font-size:1.55rem;line-height:1.35;text-align:center;max-width:46ch;color:var(--olive);margin:12px auto 26px;font-weight:400}
+.swatches{display:flex;gap:14px;margin:0 0 24px;justify-content:center;align-items:center}
+.swatches i{width:46px;height:46px;border-radius:50%;border:3px double var(--gold);box-shadow:0 5px 10px rgba(80,40,10,.35),inset 0 -6px 10px rgba(80,40,10,.2);animation:pop .7s cubic-bezier(.3,1.6,.5,1) backwards}
+.swatches b{font-size:1.3rem;color:var(--terra);font-weight:400}
+.swatches b::before{content:"✿"}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}}
+.notice,.panel,.card{background:linear-gradient(170deg,rgba(255,250,238,.95),rgba(246,230,200,.9));border:2px solid var(--gold);outline:1px solid var(--wine);outline-offset:-7px;box-shadow:0 18px 34px -18px rgba(80,35,15,.55)}
+.notice{border-radius:18px 4px 18px 4px;padding:16px 22px;font-size:1.05rem;margin-bottom:26px;text-align:center}
+.notice strong{font-family:'Parisienne',cursive;font-size:1.5rem;color:var(--wine);font-weight:400}
+.panel{border-radius:30px 6px 30px 6px;padding:40px 32px 32px;position:relative}
+.panel::before{content:"❧ ✿ ❧";position:absolute;top:8px;left:0;right:0;text-align:center;color:var(--terra);letter-spacing:.4em;font-size:1rem}
+label{display:block;font-family:'Parisienne',cursive;font-weight:400;font-size:1.5rem;color:var(--wine);margin:0 0 4px}
+.field{margin-bottom:20px;position:relative}
+input,select{width:100%;font:inherit;font-weight:700;color:var(--ink);padding:12px 16px;border:2px solid var(--gold);border-radius:12px;background:#fffaf0;box-shadow:inset 0 2px 6px rgba(120,70,20,.15);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--wine);box-shadow:0 0 0 4px rgba(199,154,59,.4)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+select:disabled{opacity:.55}
+.hint{font-size:.95rem;font-style:italic;color:var(--mist);margin-top:3px}
+.list{position:absolute;z-index:5;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:#fffaf0;border:2px solid var(--gold);border-radius:14px;max-height:260px;overflow:auto;box-shadow:0 16px 30px -10px rgba(80,35,15,.5)}
+.list[hidden]{display:none}
+.list li{padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+.list li:hover,.list li[aria-selected=true]{background:var(--sand)}
+.list small{display:block;color:var(--mist);font-weight:600;font-style:italic}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:40px 20px 24px}}
+.btn{width:100%;border:2px solid var(--gold);border-radius:999px;padding:8px 24px 10px;font:400 1.9rem 'Great Vibes';color:#fff6e0;background:linear-gradient(180deg,#8d2c40,var(--wine) 55%,#4c1220);cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 10px 20px -8px rgba(70,15,25,.8),inset 0 1px 0 rgba(255,220,150,.5);transition:transform .2s,filter .2s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+.btn:disabled{background:#d8c7a6;border-color:#c2ae88;color:#8a7658;text-shadow:none;box-shadow:none;cursor:not-allowed}
+#results{margin-top:42px}
+#results h2{font-size:3rem;text-align:center;color:var(--wine);line-height:1.1}
+.you{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 22px;text-align:left}
+.chip{width:46px;height:46px;border-radius:50%;flex:none;border:3px double var(--gold);box-shadow:0 5px 10px rgba(80,40,10,.35),inset 0 -6px 10px rgba(80,40,10,.2)}
+.card{display:flex;gap:18px;align-items:center;border-radius:22px 4px 22px 4px;padding:18px 20px;margin-bottom:16px;animation:rise .5s ease backwards}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.card .chip{width:64px;height:64px}
+.card h3{margin:0;font-size:1.2rem;font-weight:700;line-height:1.25;color:var(--wine)}
+.meta{font-size:1rem;color:var(--mist);font-style:italic}
+.score{margin-left:auto;text-align:center;flex:none}
+.score b{display:block;font:400 2.2rem 'Great Vibes';color:var(--terra);line-height:1.1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{background:#f2dfb4;border:1px solid var(--gold);border-radius:999px;padding:0 11px;font-size:.88rem;font-weight:700;color:var(--olive)}
+.shops a{display:inline-block;margin:4px 6px 0 0;padding:3px 16px;border-radius:999px;border:2px solid var(--olive);color:var(--olive);font-weight:700;font-size:.98rem;text-decoration:none;transition:.2s}
+.shops a:hover{background:var(--olive);color:#fff6e0}
+@media(max-width:560px){.card{flex-wrap:wrap}.score{margin-left:0}}
+footer{margin-top:44px;font-size:.98rem;color:var(--mist);text-align:center;font-style:italic}
+footer::before{content:"❦";display:block;font-size:1.6rem;color:var(--terra);font-style:normal}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="swatches" aria-hidden="true"><i style="background:#f6dcc8"></i><b></b><i style="background:#e9c19f;animation-delay:.1s"></i><i style="background:#c99a74;animation-delay:.2s"></i><i style="background:#9a6a49;animation-delay:.3s"></i><i style="background:#5e3b29;animation-delay:.4s"></i></div>
+  <h1>Shade Match</h1>
+  <p class="lede">Select the foundation you already wear and your shade. We will suggest similar shades and products available at Sephora, MAC and Shoppers Drug Mart.</p>
+  <div class="notice"><strong>Please note:</strong> matches are estimates and are not 100% accurate. Screen colours, lighting, formula oxidation and individual skin tone all affect the result. Use these suggestions as a guide for what to look for in store, and test the shade on your jawline in natural light before purchasing.</div>
+
+  <section class="panel" aria-label="Shade finder">
+    <div class="field">
+      <label for="q">1. Search for your current foundation</label>
+      <input id="q" type="search" placeholder="Start typing a brand or product, then choose from the list" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="list">
+      <ul class="list" id="list" role="listbox" hidden></ul>
+      <div class="hint" id="qhint">You must select a product from the list to continue.</div>
+    </div>
+    <div class="field">
+      <label for="shade">2. Select your shade</label>
+      <select id="shade" disabled><option value="">Choose a product first</option></select>
+    </div>
+    <div class="grid">
+      <div class="field"><label for="type">3. Product type you want</label>
+        <select id="type"><option value="">Any type</option><option>Foundation</option><option>Skin tint</option><option>Powder foundation</option></select></div>
+      <div class="field"><label for="finish">4. Finish</label>
+        <select id="finish"><option value="">Any finish</option><option>Dewy</option><option>Natural</option><option>Matte</option></select></div>
+    </div>
+    <div class="field"><label for="skin">5. Your skin type</label>
+      <select id="skin"><option value="">Not specified</option><option>Oily</option><option>Dry</option><option>Combination</option><option>Normal</option></select></div>
+    <button class="btn" id="go" disabled>Find similar shades</button>
+  </section>
+
+  <section id="results" aria-live="polite"></section>
+
+  <footer>
+    <p>Shade colours in this tool are approximate on-screen estimates and are not supplied by the brands. This project is independent and is not affiliated with Sephora, MAC Cosmetics or Shoppers Drug Mart. Purchase links open each retailer's own search results.</p>
+  </footer>
+</main>
+
+<script>
+/* ---------- DATA ----------
+   Starter catalogue. Each product: brand, name, type, finish, skin types, retailers (S=Sephora, M=MAC, D=Shoppers Drug Mart),
+   shades as [name, approximate hex, undertone]. Hex values are estimates: verify and extend as you grow the list. */
+const P=[
+["Fenty Beauty","Pro Filt'r Soft Matte Longwear Foundation","Foundation","Matte",["Oily","Combination","Normal"],"S",
+ [["110 Fair Cool","#f1d3bd","Cool"],["150 Fair Neutral","#efcfb2","Neutral"],["240 Light Neutral","#e4b998","Neutral"],["290 Light Medium Warm","#d7a67f","Warm"],["340 Medium Warm","#c48d65","Warm"],["420 Tan Neutral","#b07a54","Neutral"],["490 Deep Warm","#8a5a3b","Warm"]]],
+["MAC","Studio Fix Fluid SPF 15","Foundation","Matte",["Oily","Combination","Normal"],"SM",
+ [["NC15","#efcfb4","Neutral"],["NW20","#e8c0a0","Neutral"],["NC30","#d9a883","Warm"],["NW35","#cc9a74","Neutral"],["NC42","#bb855d","Warm"],["NW45","#a67150","Neutral"],["NC50","#8c5a3a","Warm"]]],
+["MAC","Studio Fix Powder Plus Foundation","Powder foundation","Matte",["Oily","Combination","Normal"],"SM",
+ [["NC15","#f0d0b5","Neutral"],["NW20","#e9c3a3","Neutral"],["NC30","#daa985","Warm"],["NW35","#cd9c78","Neutral"],["NC42","#bc875f","Warm"],["NW45","#a77352","Neutral"]]],
+["Estée Lauder","Double Wear Stay-in-Place Foundation","Foundation","Matte",["Oily","Combination","Normal"],"S",
+ [["1N2 Ecru","#ebc7a8","Neutral"],["2W1 Dawn","#e1b48f","Warm"],["3N1 Ivory Beige","#d4a380","Neutral"],["4W1 Honey Bronze","#bf8a5f","Warm"],["5W1 Bronze","#a87449","Warm"],["6N1 Mocha","#7c4f35","Neutral"]]],
+["Maybelline","Fit Me Matte + Poreless Foundation","Foundation","Matte",["Oily","Combination"],"D",
+ [["115 Ivory","#f0d2b8","Neutral"],["120 Classic Ivory","#ebc8a9","Neutral"],["220 Natural Beige","#dcae88","Neutral"],["310 Sun Beige","#d09f77","Warm"],["330 Toffee","#b8825b","Warm"],["355 Coconut","#9c6845","Neutral"]]],
+["L'Oréal Paris","True Match Super-Blendable Foundation","Foundation","Natural",["Normal","Combination","Dry"],"D",
+ [["N1 Ivory","#f1d4bc","Neutral"],["W3 Creamy Natural","#e5bb98","Warm"],["N4 True Beige","#d9ab88","Neutral"],["W5 Sand Beige","#caa07c","Warm"],["N7 Classic Tan","#b5855f","Neutral"],["W9 Cocoa","#8a5b3c","Warm"]]],
+["Rare Beauty","Liquid Touch Weightless Foundation","Foundation","Natural",["Normal","Dry","Combination"],"S",
+ [["110N","#f0d1b9","Neutral"],["160N","#e6bd9b","Neutral"],["230W","#d8a780","Warm"],["290W","#c28f68","Warm"],["340N","#aa7650","Neutral"],["410W","#8b5b3b","Warm"]]],
+["Laura Mercier","Tinted Moisturizer Natural Skin Perfector","Skin tint","Dewy",["Dry","Normal","Combination"],"S",
+ [["1N1 Nude","#f2d6c0","Neutral"],["2W1 Natural","#e6bf9e","Warm"],["3N1 Sand","#d8aa86","Neutral"],["4W1 Tan","#c5946c","Warm"],["5N1 Amber","#a87450","Neutral"],["6W1 Mocha","#835336","Warm"]]],
+["Ilia","Super Serum Skin Tint SPF 40","Skin tint","Dewy",["Dry","Normal","Combination"],"S",
+ [["Light","#efcfb6","Neutral"],["Light-Medium","#e2b894","Warm"],["Medium","#cf9f78","Neutral"],["Medium-Deep","#b17c55","Warm"],["Deep","#815336","Neutral"]]],
+["Neutrogena","Healthy Skin Radiant Foundation","Foundation","Dewy",["Dry","Normal"],"D",
+ [["Classic Ivory","#efcfb3","Neutral"],["Natural Beige","#dbab86","Neutral"],["Buff Beige","#cd9d78","Warm"],["Soft Tan","#b98760","Warm"],["Caramel","#9a6844","Warm"]]]
+];
+const RET={S:["Sephora","https://www.sephora.com/ca/en/search?keyword="],M:["MAC","https://www.maccosmetics.ca/search?q="],D:["Shoppers Drug Mart","https://shop.shoppersdrugmart.ca/search?q="]};
+
+/* ---------- COLOUR MATCHING (CIELAB, CIE76 Delta E) ---------- */
+function lab(h){let c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v>.04045?Math.pow((v+.055)/1.055,2.4):v/12.92);
+ let x=(c[0]*.4124+c[1]*.3576+c[2]*.1805)/.95047,y=c[0]*.2126+c[1]*.7152+c[2]*.0722,z=(c[0]*.0193+c[1]*.1192+c[2]*.9505)/1.08883;
+ const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;return[116*f(y)-16,500*(f(x)-f(y)),200*(f(y)-f(z))]}
+const dE=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);
+const q=$("q"),list=$("list"),shade=$("shade"),go=$("go");
+let picked=null,idx=-1,shown=[];
+const opts=P.map((p,i)=>({i,label:p[0]+" "+p[1]}));
+function render(items){shown=items;idx=-1;
+ list.innerHTML=items.length?items.map((o,k)=>`<li role="option" data-k="${k}">${P[o.i][0]}<small>${P[o.i][1]} · ${P[o.i][2]}</small></li>`).join(""):'<li>No matching product in the catalogue</li>';
+ list.hidden=false;q.setAttribute("aria-expanded","true")}
+function choose(o){picked=o.i;q.value=P[o.i][0]+" "+P[o.i][1];list.hidden=true;q.setAttribute("aria-expanded","false");
+ shade.disabled=false;shade.innerHTML='<option value="">Select your shade</option>'+P[o.i][6].map((s,k)=>`<option value="${k}">${s[0]} (${s[2].toLowerCase()} undertone)</option>`).join("");
+ $("qhint").textContent="Product selected.";check()}
+function check(){go.disabled=!(picked!==null&&shade.value!=="")}
+q.addEventListener("input",()=>{picked=null;shade.disabled=true;shade.innerHTML='<option value="">Choose a product first</option>';$("qhint").textContent="You must select a product from the list to continue.";
+ const t=q.value.toLowerCase().trim();render(opts.filter(o=>!t||o.label.toLowerCase().includes(t)));check()});
+q.addEventListener("focus",()=>{if(picked===null)q.dispatchEvent(new Event("input"))});
+q.addEventListener("keydown",e=>{const li=[...list.querySelectorAll("li[data-k]")];
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();idx=(idx+(e.key==="ArrowDown"?1:-1)+li.length)%li.length;li.forEach((l,k)=>l.setAttribute("aria-selected",k===idx))}
+ else if(e.key==="Enter"&&idx>=0){e.preventDefault();choose(shown[idx])}else if(e.key==="Escape")list.hidden=true});
+list.addEventListener("mousedown",e=>{const li=e.target.closest("li[data-k]");if(li){e.preventDefault();choose(shown[+li.dataset.k])}});
+document.addEventListener("click",e=>{if(!e.target.closest(".field"))list.hidden=true});
+shade.addEventListener("change",check);
+
+go.addEventListener("click",()=>{
+ const own=P[picked],s=own[6][+shade.value],base=lab(s[1]);
+ const type=$("type").value,fin=$("finish").value,skin=$("skin").value,out=[];
+ P.forEach((p,pi)=>p[6].forEach(sh=>{
+  if(pi===picked&&sh[0]===s[0])return;
+  if(type&&p[2]!==type)return;
+  let d=dE(base,lab(sh[1])),pen=0;
+  if(fin&&p[3]!==fin)pen+=4;
+  if(skin&&!p[4].includes(skin))pen+=4;
+  if(sh[2]!==s[2])pen+=2;
+  out.push({p,sh,d,score:d+pen})}));
+ out.sort((a,b)=>a.score-b.score);
+ const top=out.slice(0,6),R=$("results");
+ let h=`<h2>Your suggested matches</h2><div class="you"><span class="chip" style="background:${s[1]}"></span><div><strong>${own[0]} ${own[1]}</strong><div class="meta">Your shade: ${s[0]} · ${s[2]} undertone</div></div></div>`;
+ if(!top.length)h+="<p>No matches were found for those filters. Please try a different product type or finish.</p>";
+ top.forEach((m,k)=>{const pct=Math.max(0,Math.round(100-m.score*3.2));
+  const label=pct>=85?"Very close":pct>=70?"Close":"Approximate";
+  const q2=encodeURIComponent(m.p[0]+" "+m.p[1]+" "+m.sh[0]);
+  h+=`<article class="card" style="animation-delay:${k*90}ms"><span class="chip" style="background:${m.sh[1]}"></span><div><h3>${m.p[0]} ${m.p[1]}</h3>
+  <div class="meta">Shade ${m.sh[0]} · ${m.sh[2]} undertone</div>
+  <div class="tags"><span class="tag">${m.p[2]}</span><span class="tag">${m.p[3]}</span><span class="tag">Suited to ${m.p[4].join(", ").toLowerCase()} skin</span></div>
+  <div class="shops">${[...m.p[5]].map(r=>`<a href="${RET[r][1]+q2}" target="_blank" rel="noopener">View at ${RET[r][0]}</a>`).join("")}</div></div>
+  <div class="score"><b>${pct}%</b><span class="meta">${label}</span></div></article>`});
+ h+='<p class="meta">Percentages describe estimated colour similarity only. Please confirm the shade in store before purchasing.</p>';
+ R.innerHTML=h;R.scrollIntoView({behavior:"smooth"})});
+</script>
+</body>
+</html>
